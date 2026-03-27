@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Countdown</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      font-family: Arial;
+      color: red;
+      text-align: center;
+    }
+
+    /* Hintergrund Emojis */
+    .bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      font-size: 30px;
+      color: rgba(255, 0, 0, 0.15);
+      word-wrap: break-word;
+      z-index: 0;
+      user-select: none;
+    }
+
+    /* Countdown vorne */
+    .content {
+      position: relative;
+      z-index: 1;
+      margin-top: 200px;
+    }
+
+    #timer {
+      font-size: 80px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg" id="bg"></div>
+
+<div class="content">
+  <h1>⚠️ WARNING ⚠️</h1>
+  <p>Countdown läuft...</p>
+  <div id="timer">05:00</div>
+</div>
+
+<script>
+// Hintergrund mit vielen Emojis
+const bg = document.getElementById("bg");
+bg.innerText = "😈".repeat(5000);
+
+// Countdown
+let time = 300;
+
+function updateTimer() {
+  let minutes = Math.floor(time / 60);
+  let seconds = time % 60;
+
+  seconds = seconds < 10 ? "0" + seconds : seconds;
+
+  document.getElementById("timer").innerText = minutes + ":" + seconds;
+
+  if (time > 0) {
+    time--;
+    setTimeout(updateTimer, 1000);
+  } else {
+    document.body.innerHTML = "<h1 style='color:red; font-size:60px;'>😈 THE END 😈</h1>";
+  }
+}
+
+updateTimer();
+</script>
+
+</body>
+</html>
